@@ -1,0 +1,9 @@
+[project]
+name = "ifto-organiza"
+version = "1.0.0"
+description = "Organizador acadêmico do IFTO em Python Worker"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["workers-py"]

@@ -1,0 +1,13 @@
+.venv/
+.venv-workers/
+.wrangler/
+__pycache__/
+*.py[cod]
+node_modules/
+src/vendor/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+tarefas.json
+*.log

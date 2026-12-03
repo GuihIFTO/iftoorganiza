@@ -1,0 +1,8 @@
+{
+  "name": "iftoorganiza",
+  "pages_build_output_dir": "./pages",
+  "compatibility_date": "2026-11-05",
+  "vars": {
+    "GOOGLE_CLIENT_ID": "36310625840-ohb4jau3ahs079b0f2g10efd8ul5q393.apps.googleusercontent.com"
+  }
+}

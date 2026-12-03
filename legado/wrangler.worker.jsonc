@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ifto-organiza",
+  "main": "src/entry.py",
+  "compatibility_date": "2026-11-05",
+  "compatibility_flags": ["python_workers", "disable_python_external_sdk"],
+  "assets": {
+    "directory": "./public/",
+    "binding": "ASSETS"
+  }
+}
+
