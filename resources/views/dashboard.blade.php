@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <div class="app-shell">
@@ -22,10 +22,10 @@
 
       <div class="sidebar-label">ESPAÇO DE ESTUDO</div>
       <nav class="main-nav" aria-label="Navegação principal">
-        <a class="nav-link active" href="#inicio"><span class="nav-icon">⌂</span> Visão geral</a>
-        <a class="nav-link" href="#lista" data-nav-filter="all"><span class="nav-icon">▤</span> Todas as tarefas <span class="nav-count" id="all-count">0</span></a>
-        <a class="nav-link" href="#lista" data-nav-filter="pending"><span class="nav-icon">◷</span> Pendentes <span class="nav-count" id="pending-count">0</span></a>
-        <a class="nav-link" href="#lista" data-nav-filter="completed"><span class="nav-icon">✓</span> Concluídas</a>
+        <a class="nav-link active" href="#inicio" data-view="inicio"><span class="nav-icon">⌂</span> Visão geral</a>
+        <a class="nav-link" href="#todas" data-view="todas"><span class="nav-icon">▤</span> Todas as tarefas <span class="nav-count" id="all-count">0</span></a>
+        <a class="nav-link" href="#pendentes" data-view="pendentes"><span class="nav-icon">◷</span> Pendentes <span class="nav-count" id="pending-count">0</span></a>
+        <a class="nav-link" href="#concluidas" data-view="concluidas"><span class="nav-icon">✓</span> Concluídas</a>
       </nav>
 
       <div class="sidebar-bottom">
@@ -34,8 +34,8 @@
       </div>
     </aside>
 
-    <main id="inicio" class="main-content">
-      <header class="topbar"><div class="breadcrumb">Meu espaço <span>/</span> <strong>Visão geral</strong></div><div class="topbar-right"><span class="today-pill"><span class="calendar-icon">▦</span> <span id="today-label"></span></span><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false" title="Alternar modo claro e escuro"><span class="theme-sun" aria-hidden="true">☼</span><span class="theme-knob"><span class="theme-moon" aria-hidden="true">☾</span></span></button><div class="top-avatar" aria-label="Perfil">GB</div><form action="/api/logout" method="post"><button class="logout-button" type="submit">Sair</button></form></div></header>
+    <main id="inicio" class="main-content" data-view="inicio">
+      <header class="topbar"><div class="breadcrumb">Meu espaço <span>/</span> <strong id="view-title">Visão geral</strong></div><div class="topbar-right"><span class="today-pill"><span class="calendar-icon">▦</span> <span id="today-label"></span></span><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false" title="Alternar modo claro e escuro"><span class="theme-sun" aria-hidden="true">☼</span><span class="theme-knob"><span class="theme-moon" aria-hidden="true">☾</span></span></button><div class="top-avatar" aria-label="Perfil">GB</div><form action="/api/logout" method="post"><button class="logout-button" type="submit">Sair</button></form></div></header>
 
       <section class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> SEU CANTINHO DE ESTUDOS</div><h1>Oi, estudante <span class="wave">✳</span></h1><p class="welcome-copy">Cada tarefa concluída é um passo mais perto dos seus objetivos.</p></div><button class="primary-button" id="new-task-button"><span class="plus">＋</span> Nova tarefa</button></section>
 
@@ -48,7 +48,7 @@
       <section class="progress-card"><div class="progress-copy"><div class="progress-title">Seu progresso <span class="progress-spark">✳</span></div><p id="progress-message">Todo grande resultado começa com uma pequena tarefa.</p></div><div class="progress-meter"><div class="progress-percent" id="progress-percent">0<span>%</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><div class="progress-caption">das tarefas concluídas</div></div><div class="progress-flower">✿</div></section>
 
       <section class="task-section" id="lista">
-        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> MÃO NA MASSA</div><h2>Suas tarefas <span class="heading-count" id="section-count">0</span></h2></div><button class="text-button" id="clear-completed" title="Excluir todas as tarefas concluídas">Limpar concluídas <span>↗</span></button></div>
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> MÃO NA MASSA</div><h2>Suas tarefas <span class="heading-count" id="section-count">0</span></h2></div><div class="heading-actions"><button class="text-button" id="clear-completed" title="Excluir todas as tarefas concluídas">Limpar concluídas <span>↗</span></button><button class="primary-button" id="new-task-list-button"><span class="plus">＋</span> Nova tarefa</button></div></div>
         <div class="toolbar"><div class="filter-tabs" role="group" aria-label="Filtrar tarefas"><button class="filter-tab active" data-filter="all">Todas <span id="tab-all-count">0</span></button><button class="filter-tab" data-filter="pending">Pendentes <span id="tab-pending-count">0</span></button><button class="filter-tab" data-filter="completed">Concluídas</button></div><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Buscar tarefa..." aria-label="Buscar tarefa ou disciplina"><kbd>⌘ K</kbd></label><button class="sort-button" id="sort-button"><span>↕</span> Mais próximas <span class="chevron">⌄</span></button></div>
         <div class="task-list" id="task-list" aria-live="polite"></div>
         <div class="footer-note"><span class="footer-spark">✳</span> Pequenos passos também levam longe. <span>Você está indo bem!</span></div>
@@ -80,7 +80,7 @@
       window.organizaThemeReady = true;
     })();
   </script>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=2"></script>
 </body>
 </html>
 

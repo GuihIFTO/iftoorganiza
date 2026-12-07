@@ -18,7 +18,9 @@ $senha = ([Net.NetworkCredential]::new('', $segura).Password).Trim()
 if (-not $senha) { Write-Host 'Nenhuma senha digitada. Rode de novo.'; return }
 
 if ($Apenas) {
-    $envios = @($Apenas | ForEach-Object { , @("htdocs\$($_.Replace('/', '\'))", $_) })
+    # Com -File, uma lista separada por virgulas chega como um texto so.
+    $Apenas = @($Apenas -split ',')
+    $envios =@($Apenas | ForEach-Object { , @("htdocs\$($_.Replace('/', '\'))", $_) })
 } else {
     # No InfinityFree a senha do banco e a mesma da hospedagem.
     $texto = [regex]::Replace($texto, '(?m)^DB_PASSWORD=[^\r\n]*', { 'DB_PASSWORD="' + $senha + '"' })

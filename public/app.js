@@ -144,6 +144,7 @@ function openEditTask(id) {
   $('#dialog-title').textContent = 'Editar tarefa'; dialog.showModal(); setTimeout(() => $('#task-title').focus(), 30);
 }
 $('#new-task-button').addEventListener('click', openNewTask);
+$('#new-task-list-button').addEventListener('click', openNewTask);
 $('#close-dialog').addEventListener('click', () => dialog.close());
 $('#cancel-dialog').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
@@ -206,8 +207,29 @@ $('#confirm-delete').addEventListener('click', async (event) => {
     button.disabled = false;
   }
 });
-document.querySelectorAll('.filter-tab').forEach((tab) => tab.addEventListener('click', () => { filter = tab.dataset.filter; render(); }));
-document.querySelectorAll('[data-nav-filter]').forEach((link) => link.addEventListener('click', () => { filter = link.dataset.navFilter; render(); }));
+// Cada botão do menu abre uma tela própria. O endereço (#pendentes, por exemplo) guarda a tela,
+// então o botão Voltar do navegador e o F5 continuam funcionando.
+const views = {
+  inicio: { title: 'Visão geral' },
+  todas: { title: 'Todas as tarefas', filter: 'all' },
+  pendentes: { title: 'Pendentes', filter: 'pending' },
+  concluidas: { title: 'Concluídas', filter: 'completed' },
+};
+function showView() {
+  const hash = location.hash.slice(1);
+  const name = Object.hasOwn(views, hash) ? hash : 'inicio';
+  const view = views[name];
+  $('.main-content').dataset.view = view.filter ? 'lista' : 'inicio';
+  document.querySelectorAll('.nav-link').forEach((link) => link.classList.toggle('active', link.dataset.view === name));
+  $('#view-title').textContent = view.title;
+  filter = view.filter ?? 'all';
+  render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+window.addEventListener('hashchange', showView);
+document.querySelectorAll('.filter-tab').forEach((tab) => tab.addEventListener('click', () => {
+  location.hash = Object.keys(views).find((name) => views[name].filter === tab.dataset.filter);
+}));
 $('#search-input').addEventListener('input', (event) => {
   query = event.target.value;
   render();
@@ -228,5 +250,5 @@ document.addEventListener('keydown', (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); $('#search-input').focus(); }
 });
 $('#today-label').textContent = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date()).replace('.', '');
-render();
+showView();
 loadTasks();

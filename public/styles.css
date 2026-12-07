@@ -96,3 +96,10 @@ body{background:radial-gradient(ellipse at 85% 0%,#e6f2e7 0,transparent 34%),var
 .brand-name .brand-product{color:#f4faf5}
 .theme-dark .nav-link.active{color:#e6ffea;background:#214e2e}
 .theme-dark .nav-link:hover{background:#1d3825;color:#fff}
+
+/* Uma tela para cada botao do menu */
+.main-content[data-view="inicio"] .task-section,.main-content[data-view="lista"] .welcome-row,.main-content[data-view="lista"] .stats-grid,.main-content[data-view="lista"] .progress-card{display:none}
+.task-section{padding-top:32px}
+.section-heading{flex-wrap:wrap;gap:12px}
+.heading-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.heading-actions .primary-button{height:35px;border-radius:8px;white-space:nowrap}

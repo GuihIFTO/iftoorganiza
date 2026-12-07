@@ -17,10 +17,9 @@ O IFTO Organiza ajuda você a controlar trabalhos, provas e atividades da escola
 
 ## 3. Conhecendo o painel
 
-- **Menu lateral:** Visão geral, Todas as tarefas, Pendentes e Concluídas.
-- **Cartões do topo:** total de tarefas, quantas estão em andamento e quantas foram concluídas.
-- **Seu progresso:** a barra mostra a porcentagem de tarefas concluídas.
-- **Lista de tarefas:** cada linha mostra o título, a disciplina, o prazo e a situação (Pendente ou Concluída).
+- **Menu lateral:** cada botão abre uma tela. No celular, o menu mostra só os ícones.
+- **Visão geral:** os cartões com o total de tarefas, quantas estão em andamento e quantas foram concluídas, e a barra **Seu progresso**, com a porcentagem concluída.
+- **Todas as tarefas, Pendentes e Concluídas:** a lista de tarefas. Cada linha mostra o título, a disciplina, o prazo e a situação (Pendente ou Concluída).
 - **Canto superior:** a data de hoje, o botão de tema claro ou escuro, sua foto e o botão **Sair**.
 
 ## 4. Criar uma tarefa
@@ -48,7 +47,7 @@ Marque a caixinha no início da linha. A tarefa passa para Concluída e o progre
 
 ## 8. Encontrar tarefas
 
-- **Filtrar:** use as abas **Todas**, **Pendentes** e **Concluídas**.
+- **Filtrar:** use o menu lateral ou, na tela da lista, as abas **Todas**, **Pendentes** e **Concluídas**.
 - **Buscar:** digite no campo "Buscar tarefa…" o título ou a disciplina. No computador, `Ctrl + K` leva direto ao campo.
 - **Ordenar:** clique em **Mais próximas** para alternar com **Mais distantes**, pelo prazo.
 
