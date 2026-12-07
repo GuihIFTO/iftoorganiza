@@ -2,14 +2,14 @@
 
 Organizador de tarefas acadêmicas com cadastro, edição, conclusão, exclusão, busca e filtros. Cada estudante entra com a conta institucional do IFTO e vê só as próprias tarefas.
 
-Site publicado em https://iftoorganiza-twmr.onrender.com/.
+Site publicado em https://iftoorganiza.infinityfree.io/.
 
 ## Backend em Laravel
 
 Este repositório é uma aplicação **Laravel 13 (PHP 8.4+)**. O backend cuida de:
 
 - **Rotas e controllers**: [`routes/web.php`](routes/web.php), `AuthController` (login e sessão) e `TaskController` (API das tarefas), em [`app/Http/Controllers`](app/Http/Controllers).
-- **Banco de dados**: Eloquent (`User` e `Task` em [`app/Models`](app/Models)) com migrations em [`database/migrations`](database/migrations). Em produção usa PostgreSQL, e localmente usa SQLite.
+- **Banco de dados**: Eloquent (`User` e `Task` em [`app/Models`](app/Models)) com migrations em [`database/migrations`](database/migrations). Em produção usa MySQL, e localmente usa SQLite.
 - **Validação**: `TaskRequest` (Form Request) e `TaskResource` (API Resource).
 - **Autenticação**: login com Google Workspace (`@ifto.edu.br` e subdomínios, como `@estudante.ifto.edu.br`), validado no servidor por `GoogleIdentity` e pelos middlewares `AuthenticateGoogle` e `EnsureGoogleConfigured`. A sessão fica em cookie HttpOnly.
 - **Views**: Blade em [`resources/views`](resources/views) (`login`, `dashboard` e `privacidade`), com CSS e JavaScript em [`public`](public).
@@ -49,10 +49,27 @@ Se o `migrate` perguntar se pode criar o arquivo `database/database.sqlite`, res
 
 ## Publicação
 
-- **Laravel**: roda em um container Docker no Render, definido no [`Dockerfile`](Dockerfile) da raiz. O banco PostgreSQL é informado pela variável `DB_URL`, cadastrada no painel do Render e nunca guardada no Git. As migrations rodam sozinhas na inicialização ([`docker/start.sh`](docker/start.sh)).
-- **Endereço público**: o próprio endereço do Render, `iftoorganiza-twmr.onrender.com`. A variável `APP_URL` deve ser igual a ele, porque o Laravel usa esse valor para aceitar login e alterações de tarefas. Esse mesmo endereço precisa estar em **Origens JavaScript autorizadas** do cliente OAuth no Google Cloud.
+O app roda na hospedagem gratuita **InfinityFree** (PHP 8.4 e MySQL). Como ela não tem terminal nem Composer, o pacote é montado no computador e enviado por FTP, com os arquivos de [`deploy/infinityfree`](deploy/infinityfree):
 
-No plano gratuito do Render o servidor "dorme" quando fica parado, então o primeiro acesso pode mostrar a tela "Iniciando o IFTO Organiza…" por cerca de um minuto.
+1. No painel do InfinityFree, criar a hospedagem e um banco MySQL.
+2. No phpMyAdmin, importar [`tabelas-mysql.sql`](deploy/infinityfree/tabelas-mysql.sql), que cria as mesmas tabelas das migrations.
+3. Montar o pacote, informando os dados do seu painel (precisa de Git, PHP e Composer):
+
+   ```powershell
+   .\deploy\infinityfree\montar.ps1 -Url https://seu-site.infinityfree.io -BancoHost sql000.infinityfree.com -Banco if0_000_organiza -Usuario if0_000
+   ```
+
+4. Enviar. O script pede a senha da hospedagem:
+
+   ```powershell
+   .\deploy\infinityfree\enviar.ps1
+   ```
+
+5. Abrir no navegador, em ordem, os endereços `instalar.php` que o `montar.ps1` mostrou. Eles descompactam o app e o instalador se apaga.
+
+A variável `APP_URL` do `.env` deve ser igual ao endereço público, porque o Laravel usa esse valor para aceitar login e alterações de tarefas. Esse mesmo endereço precisa estar em **Origens JavaScript autorizadas** do cliente OAuth no Google Cloud. O `.env`, com as senhas, fica só na pasta `infinityfree/`, que o Git ignora.
+
+A publicação não é automática: depois de um push, é preciso montar e enviar de novo.
 
 ## Versões antigas
 

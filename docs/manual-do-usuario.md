@@ -1,6 +1,6 @@
 # Manual do usuário: IFTO Organiza
 
-O IFTO Organiza ajuda você a controlar trabalhos, provas e atividades da escola em um só lugar. Endereço: https://iftoorganiza-twmr.onrender.com/
+O IFTO Organiza ajuda você a controlar trabalhos, provas e atividades da escola em um só lugar. Endereço: https://iftoorganiza.infinityfree.io/
 
 ## 1. O que você precisa
 
@@ -9,11 +9,9 @@ O IFTO Organiza ajuda você a controlar trabalhos, provas e atividades da escola
 
 ## 2. Entrar no sistema
 
-1. Abra https://iftoorganiza-twmr.onrender.com/.
+1. Abra https://iftoorganiza.infinityfree.io/.
 2. Clique em **Continuar com o Google** e escolha sua conta do IFTO.
 3. Você será levado ao painel.
-
-**Primeiro acesso é lento?** Se aparecer "Iniciando o IFTO Organiza…", o servidor estava parado. Espere cerca de um minuto, e a página abre sozinha.
 
 **Apareceu "Escolha uma conta institucional do IFTO"?** Você escolheu uma conta que não é do IFTO. Clique de novo no botão e selecione a conta correta.
 
@@ -70,6 +68,6 @@ Clique em **Sair**. Em computadores compartilhados, sempre saia ao terminar.
 
 **Usei uma versão antiga e minhas tarefas sumiram.** Elas são enviadas para o banco no primeiro acesso depois da atualização. Recarregue a página. Se aparecer um aviso de que algumas não foram enviadas, recarregue de novo.
 
-**Aparece "Sem conexão" ou "O servidor está iniciando".** Confira a internet. Se o servidor estiver iniciando, espere um minuto e recarregue.
+**Aparece "Sem conexão" ou outro aviso do servidor.** Confira a internet, espere um minuto e recarregue a página.
 
-**Onde ficam meus dados?** Veja a [política de privacidade](https://iftoorganiza-twmr.onrender.com/privacidade).
+**Onde ficam meus dados?** Veja a [política de privacidade](https://iftoorganiza.infinityfree.io/privacidade).

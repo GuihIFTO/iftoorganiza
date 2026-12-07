@@ -13,7 +13,7 @@ Oferecer uma aplicação web em que o estudante, usando sua conta institucional,
 | Ator | Descrição |
 | --- | --- |
 | Estudante ou servidor do IFTO | Tem conta Google institucional (`@ifto.edu.br` ou subdomínio, como `@estudante.ifto.edu.br`). Gerencia as próprias tarefas. |
-| Administrador | Mantém o servidor (Render), o banco (PostgreSQL) e a configuração do login do Google. Não usa a tela do sistema. |
+| Administrador | Mantém a hospedagem (InfinityFree), o banco (MySQL) e a configuração do login do Google. Não usa a tela do sistema. |
 
 ## 4. Requisitos funcionais
 
@@ -54,7 +54,7 @@ Oferecer uma aplicação web em que o estudante, usando sua conta institucional,
 | Código | Requisito |
 | --- | --- |
 | RNF01 | O backend deve ser feito em Laravel. |
-| RNF02 | Os dados devem ficar em banco relacional (PostgreSQL em produção, SQLite no desenvolvimento), criado por migrations. |
+| RNF02 | Os dados devem ficar em banco relacional (MySQL em produção, SQLite no desenvolvimento), com a estrutura definida em migrations. |
 | RNF03 | O sistema deve funcionar nos navegadores atuais, em computador e celular. |
 | RNF04 | A credencial de login deve ficar em cookie HttpOnly e Secure, e não pode ser gravada no banco. |
 | RNF05 | Todas as entradas do usuário devem ser validadas no servidor. |
@@ -93,4 +93,4 @@ Relação: um usuário tem muitas tarefas.
 
 ## 9. Tecnologias
 
-Laravel 13 e PHP 8.5 no backend, Blade, HTML, CSS e JavaScript no frontend, PostgreSQL (do Render) em produção, Docker e Render para hospedar o Laravel e dar o endereço público, e login com Google Identity Services.
+Laravel 13 e PHP 8.4 no backend, Blade, HTML, CSS e JavaScript no frontend, MySQL em produção, InfinityFree para hospedar o Laravel e dar o endereço público, e login com Google Identity Services.

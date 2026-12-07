@@ -9,7 +9,7 @@ trait FakesGoogleLogin
 {
     private const CLIENT_ID = 'teste-123.apps.googleusercontent.com';
 
-    private const ORIGIN = 'https://iftoorganiza-twmr.onrender.com';
+    private const ORIGIN = 'https://iftoorganiza.infinityfree.io';
 
     private const SESSION = '__Host-ifto-session';
 
