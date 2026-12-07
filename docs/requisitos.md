@@ -93,4 +93,4 @@ Relação: um usuário tem muitas tarefas.
 
 ## 9. Tecnologias
 
-Laravel 13 e PHP 8.5 no backend, Blade, HTML, CSS e JavaScript no frontend, PostgreSQL (Neon) em produção, Docker e Render para hospedar o Laravel e dar o endereço público, e login com Google Identity Services.
+Laravel 13 e PHP 8.5 no backend, Blade, HTML, CSS e JavaScript no frontend, PostgreSQL (do Render) em produção, Docker e Render para hospedar o Laravel e dar o endereço público, e login com Google Identity Services.
