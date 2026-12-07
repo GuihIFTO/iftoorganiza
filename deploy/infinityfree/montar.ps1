@@ -78,6 +78,9 @@ foreach ($a in $arquivos) {
         $zip = [IO.Compression.ZipFile]::Open("$envio\pacote-$parte.zip", 'Create')
     }
     $nome = $a.FullName.Substring($htdocs.Length + 1).Replace('\', '/')
+    # Data antiga de proposito: o fuso do servidor e diferente e, com a data do
+    # computador, o Laravel nao percebia um arquivo atualizado depois por FTP.
+    $a.LastWriteTime = [datetime]'2020-01-01'
     [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $a.FullName, $nome, 'Optimal') | Out-Null
     $tamanho += $a.Length
 }
