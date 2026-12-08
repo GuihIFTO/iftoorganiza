@@ -258,6 +258,20 @@ confirmDialog.addEventListener('close', () => {
 document.addEventListener('keydown', (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); $('#search-input').focus(); }
 });
+// A sessão dura pouco (vence sozinha, mesmo sem recarregar a página). Sem isso, quem
+// deixa a tela aberta e parada só percebe que saiu ao tentar fazer alguma coisa.
+async function checkSession() {
+  if (document.hidden) return;
+  let response;
+  try {
+    response = await fetch('/api/session', { cache: 'no-store' });
+  } catch {
+    return; // Sem internet agora: tenta de novo na próxima checagem.
+  }
+  if (response.status === 401) location.replace('/entrar');
+}
+setInterval(checkSession, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkSession(); });
 $('#today-label').textContent = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date()).replace('.', '');
 showView();
 // As tarefas são carregadas primeiro: o primeiro pedido é o que cria a conta no banco.

@@ -80,7 +80,7 @@
   <dialog class="confirm-dialog" id="admin-confirm" aria-labelledby="admin-confirm-title"><form method="dialog"><div class="confirm-mark">!</div><h2 id="admin-confirm-title"></h2><p></p><div class="form-actions"><button class="secondary-button" value="no">Cancelar</button><button id="admin-confirm-ok" value="yes"></button></div></form></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="theme.js?v=1"></script>
-  <script type="module" src="app.js?v=4"></script>
+  <script type="module" src="app.js?v=5"></script>
 </body>
 </html>
 

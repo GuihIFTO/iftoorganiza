@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Services\GoogleIdentity;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\FakesGoogleLogin;
@@ -70,6 +71,24 @@ class LoginTest extends TestCase
             'outro emissor' => [['iss' => 'https://exemplo.com']],
             'nonce diferente' => [['nonce' => 'outro-nonce']],
         ];
+    }
+
+    public function test_cookie_de_sessao_vale_bem_menos_que_o_token_do_google(): void
+    {
+        $response = $this->login($this->token(['exp' => time() + 7200]))->assertStatus(204);
+
+        $expira = $response->getCookie(self::SESSION, false)->getExpiresTime();
+        $this->assertEqualsWithDelta(time() + GoogleIdentity::SESSION_MAX_AGE, $expira, 5);
+    }
+
+    /** Se o valor do cookie for copiado de outro jeito (fora do navegador), serve por pouco tempo. */
+    public function test_sessao_antiga_e_recusada_mesmo_sem_o_token_do_google_vencer(): void
+    {
+        $token = $this->token(['iat' => time() - GoogleIdentity::SESSION_MAX_AGE - 1, 'exp' => time() + 3600]);
+
+        $this->withCredentials()->withUnencryptedCookie(self::SESSION, $token)->getJson('/api/session')
+            ->assertStatus(401);
+        $this->withUnencryptedCookie(self::SESSION, $token)->get('/')->assertStatus(303);
     }
 
     #[DataProvider('contasDeFora')]

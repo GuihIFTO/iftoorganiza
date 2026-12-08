@@ -23,7 +23,7 @@ class AuthenticateGoogle
 
         $claims = $this->google->verify($request->cookies->get('__Host-ifto-session'));
 
-        if (! $this->google->isInstitutional($claims)) {
+        if (! $this->google->isInstitutional($claims) || ! $this->google->isFresh($claims)) {
             return response()->json(['message' => 'Entre novamente.'], 401, ['Cache-Control' => 'no-store']);
         }
 

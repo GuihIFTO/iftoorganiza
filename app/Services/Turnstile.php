@@ -30,7 +30,9 @@ class Turnstile
         }
 
         try {
-            return Http::asForm()->timeout(10)->post(self::VERIFY_URL, [
+            // Curto de propósito: um pedido com um código inventado não pode prender
+            // o servidor por muito tempo esperando a Cloudflare responder.
+            return Http::asForm()->timeout(5)->post(self::VERIFY_URL, [
                 'secret' => config('services.turnstile.secret_key'),
                 'response' => $token,
             ])->json('success') === true;

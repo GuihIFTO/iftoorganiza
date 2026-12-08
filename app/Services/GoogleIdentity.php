@@ -15,6 +15,11 @@ class GoogleIdentity
 
     private const IFTO_DOMAIN = '/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)*ifto\.edu\.br$/iD';
 
+    // O Google libera o token por até 1h, mas a sessão aqui vale bem menos: se alguém
+    // copiar o valor desse cookie de outro jeito que não seja o navegador (um vírus, um
+    // aparelho destrancado), o tempo em que esse valor continua servindo é curto.
+    public const SESSION_MAX_AGE = 1200;
+
     /** Retorna os dados do token somente se a assinatura e a validade conferirem. */
     public function verify(mixed $token): ?array
     {
@@ -67,6 +72,16 @@ class GoogleIdentity
 
         return preg_match(self::IFTO_DOMAIN, $hostedDomain) === 1
             && preg_match(self::IFTO_DOMAIN, end($parts)) === 1;
+    }
+
+    /**
+     * Verdadeiro se o login foi feito há pouco tempo. Limita, por conta própria, até
+     * quando o cookie de sessão serve, sem depender só da validade do token do Google.
+     */
+    public function isFresh(?array $claims): bool
+    {
+        return is_array($claims) && (is_int($claims['iat'] ?? null) || is_float($claims['iat'] ?? null))
+            && (time() - (int) $claims['iat']) <= self::SESSION_MAX_AGE;
     }
 
     /** Certificados públicos do Google, guardados pelo tempo que o próprio Google indicar. */

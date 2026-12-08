@@ -56,6 +56,7 @@ trait FakesGoogleLogin
             'email_verified' => true,
             'hd' => 'estudante.ifto.edu.br',
             'nonce' => 'nonce-1',
+            'iat' => time(),
             'exp' => time() + 3600,
         ], $changes);
 
