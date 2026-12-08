@@ -5,6 +5,11 @@
 
     RewriteEngine On
 
+    # Bloqueia user-agent vazio ou de ferramentas comuns de automação/flood
+    RewriteCond %{HTTP_USER_AGENT} ^$ [OR]
+    RewriteCond %{HTTP_USER_AGENT} (curl|python-requests|wget|libwww) [NC]
+    RewriteRule .* - [F,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
