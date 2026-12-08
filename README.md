@@ -1,6 +1,6 @@
 # IFTO Organiza
 
-Organizador de tarefas acadêmicas com cadastro, edição, conclusão, exclusão, busca e filtros. Cada estudante entra com a conta institucional do IFTO e vê só as próprias tarefas. Administradores têm um painel para acompanhar os usuários.
+Organizador de tarefas acadêmicas. Cada pessoa entra com a conta institucional do IFTO. Administradores criam, editam e excluem tarefas, enviam tarefas para todos e acompanham os usuários; os alunos veem as próprias tarefas e marcam o que concluíram.
 
 Site publicado em https://iftoorganiza.infinityfree.io/.
 
@@ -21,16 +21,18 @@ Este repositório é uma aplicação **Laravel 13 (PHP 8.4+)**. O backend cuida 
 | Método | Rota | O que faz |
 | --- | --- | --- |
 | GET | `/api/tasks` | Lista as tarefas da conta logada |
-| POST | `/api/tasks` | Cria uma tarefa |
-| PUT | `/api/tasks/{id}` | Edita uma tarefa |
-| DELETE | `/api/tasks/{id}` | Exclui uma tarefa |
-| DELETE | `/api/tasks/completed` | Exclui todas as tarefas concluídas |
+| POST | `/api/tasks` | Administrador: cria uma tarefa |
+| PUT | `/api/tasks/{id}` | Conclui ou reabre; administradores também editam |
+| DELETE | `/api/tasks/{id}` | Administrador: exclui uma tarefa |
+| DELETE | `/api/tasks/completed` | Administrador: exclui todas as próprias tarefas concluídas |
 | POST | `/api/tasks/import` | Importa tarefas que estavam no navegador (versão antiga) |
 | POST | `/api/login`, `/api/logout` | Entra e sai da conta |
 | GET | `/api/session` | Dados da conta logada |
 | GET | `/api/admin/users` | Administrador: lista os usuários e a contagem de tarefas |
 | GET | `/api/admin/users/{id}/tasks` | Administrador: tarefas de um usuário |
 | DELETE | `/api/admin/users/{id}` | Administrador: exclui um usuário e as tarefas dele |
+| GET | `/api/admin/tasks` | Administrador: lista as tarefas enviadas para todos |
+| DELETE | `/api/admin/tasks/{id}` | Administrador: remove uma tarefa enviada de todas as listas |
 | POST | `/api/admin/tasks` | Administrador: envia uma tarefa para todos |
 
 ### Rodando localmente

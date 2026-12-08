@@ -100,6 +100,21 @@ class AdminTest extends TestCase
             ->assertOk()->assertJsonCount(1)->assertJsonPath('0.title', 'Prova de recuperação');
     }
 
+    public function test_administrador_remove_uma_tarefa_enviada_de_todas_as_listas(): void
+    {
+        $student = User::factory()->create(['email' => 'aluna@estudante.ifto.edu.br']);
+        $own = Task::factory()->for($student)->create();
+        $this->signedIn(self::PROFESSOR)->postJson('/api/admin/tasks', $this->data(), ['Origin' => self::ORIGIN])->assertCreated();
+
+        $id = $this->signedIn(self::PROFESSOR)->getJson('/api/admin/tasks')
+            ->assertOk()->assertJsonCount(1)->assertJsonPath('0.title', 'Prova de recuperação')->json('0.id');
+        $this->signedIn()->deleteJson("/api/admin/tasks/$id", [], ['Origin' => self::ORIGIN])->assertForbidden();
+        $this->signedIn(self::PROFESSOR)->deleteJson("/api/admin/tasks/$id", [], ['Origin' => self::ORIGIN])->assertNoContent();
+
+        $this->assertDatabaseCount('shared_tasks', 0);
+        $this->assertSame([$own->id], Task::query()->pluck('id')->all());
+    }
+
     public function test_pedido_de_outro_site_nao_envia_tarefa(): void
     {
         $this->signedIn(self::PROFESSOR)->postJson('/api/admin/tasks', $this->data(), ['Origin' => 'https://site-falso.example'])

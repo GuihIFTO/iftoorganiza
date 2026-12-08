@@ -18,6 +18,27 @@ class TaskTest extends TestCase
         parent::setUp();
 
         $this->fakeGoogle();
+        // Só administradores criam, editam e excluem; a conta padrão destes testes é uma.
+        config(['admin.emails' => 'aluno@estudante.ifto.edu.br']);
+    }
+
+    public function test_quem_nao_e_administrador_so_consulta_e_conclui(): void
+    {
+        config(['admin.emails' => '']);
+        $user = User::factory()->create(['google_id' => 'usuario-1']);
+        $task = Task::factory()->for($user)->create(['title' => 'Prova', 'completed' => false]);
+        $headers = ['Origin' => self::ORIGIN];
+
+        $this->signedIn()->postJson('/api/tasks', $this->data(), $headers)->assertForbidden();
+        $this->signedIn()->postJson('/api/tasks/import', ['tasks' => [['id' => 'x', ...$this->data()]]], $headers)->assertForbidden();
+        $this->signedIn()->deleteJson("/api/tasks/{$task->id}", [], $headers)->assertForbidden();
+        $this->signedIn()->deleteJson('/api/tasks/completed', [], $headers)->assertForbidden();
+
+        $this->signedIn()->putJson("/api/tasks/{$task->id}", $this->data(['title' => 'Outro título', 'completed' => true]), $headers)
+            ->assertOk()->assertJson(['title' => 'Prova', 'completed' => true]);
+
+        $this->assertDatabaseCount('tasks', 1);
+        $this->signedIn()->getJson('/api/tasks')->assertOk()->assertJsonCount(1);
     }
 
     public function test_sem_login_a_api_recusa_o_acesso(): void

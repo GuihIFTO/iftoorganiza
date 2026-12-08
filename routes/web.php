@@ -22,12 +22,16 @@ Route::middleware(EnsureGoogleConfigured::class)->group(function () {
 
     Route::middleware(AuthenticateGoogle::class)->controller(TaskController::class)->group(function () {
         Route::get('/api/tasks', 'index');
-        Route::post('/api/tasks', 'store');
-        Route::post('/api/tasks/import', 'import');
-        Route::delete('/api/tasks/completed', 'destroyCompleted');
         // Até 18 algarismos: um número maior não cabe no banco e causaria erro 500.
+        // Quem não é administrador usa esta rota só para concluir ou reabrir.
         Route::put('/api/tasks/{task}', 'update')->where('task', '[0-9]{1,18}');
-        Route::delete('/api/tasks/{task}', 'destroy')->where('task', '[0-9]{1,18}');
+
+        Route::middleware(EnsureAdmin::class)->group(function () {
+            Route::post('/api/tasks', 'store');
+            Route::post('/api/tasks/import', 'import');
+            Route::delete('/api/tasks/completed', 'destroyCompleted');
+            Route::delete('/api/tasks/{task}', 'destroy')->where('task', '[0-9]{1,18}');
+        });
     });
 
     Route::middleware([AuthenticateGoogle::class, EnsureAdmin::class])
@@ -35,6 +39,8 @@ Route::middleware(EnsureGoogleConfigured::class)->group(function () {
             Route::get('/users', 'users');
             Route::get('/users/{user}/tasks', 'userTasks')->where('user', '[0-9]{1,18}');
             Route::delete('/users/{user}', 'destroyUser')->where('user', '[0-9]{1,18}');
+            Route::get('/tasks', 'sharedTasks');
             Route::post('/tasks', 'storeForAll');
+            Route::delete('/tasks/{task}', 'destroyShared')->where('task', '[0-9]{1,18}');
         });
 });

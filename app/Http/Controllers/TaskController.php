@@ -8,6 +8,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Validator;
 
 /** Todas as consultas partem de $request->user()->tasks(): cada conta só alcança as próprias tarefas. */
@@ -32,7 +33,14 @@ class TaskController extends Controller
     public function update(TaskRequest $request, string $task): TaskResource
     {
         $record = $request->user()->tasks()->findOrFail($task);
-        $record->update(TaskRequest::toColumns($request->validated()));
+        $changes = TaskRequest::toColumns($request->validated());
+
+        // Quem não é administrador só marca como concluída ou pendente.
+        if (! $request->user()->isAdmin()) {
+            $changes = Arr::only($changes, 'completed');
+        }
+
+        $record->update($changes);
 
         return new TaskResource($record);
     }

@@ -2,6 +2,10 @@ const sessionResponse = await fetch('/api/session', { cache: 'no-store' });
 if (sessionResponse.status === 401) location.replace('/entrar');
 if (!sessionResponse.ok) throw new Error('Não foi possível carregar a sessão.');
 const account = await sessionResponse.json();
+// Só administradores criam, editam e excluem tarefas. A tela apenas esconde os botões;
+// quem barra de verdade é o servidor.
+const canManage = account.admin === true;
+document.body.classList.toggle('read-only', !canManage);
 const STORAGE_KEY = `organizaestudos-tasks-v1:${account.id}`;
 const $ = (selector) => document.querySelector(selector);
 if (typeof account.name === 'string' && account.name.trim()) {
@@ -60,6 +64,7 @@ async function api(path, method = 'GET', data) {
 // A versão anterior guardava as tarefas no navegador. Elas são enviadas ao banco uma vez,
 // e uma cópia continua no navegador por segurança.
 async function importBrowserTasks() {
+  if (!canManage) return;
   const saved = localStorage.getItem(STORAGE_KEY);
   if (!saved) return;
   let old;
@@ -129,7 +134,7 @@ function render() {
       <span class="status-badge ${task.completed ? 'badge-complete' : 'badge-pending'}">${task.completed ? 'Concluída' : 'Pendente'}</span>
       <div class="task-actions"><button class="task-action" data-edit="${escapeHtml(task.id)}" aria-label="Editar ${escapeHtml(task.title)}" title="Editar">✎</button><button class="task-action delete" data-delete="${escapeHtml(task.id)}" aria-label="Excluir ${escapeHtml(task.title)}" title="Excluir">⌫</button></div>
     </article>`;
-  }).join('') : `<div class="empty-state"><div class="empty-icon">${query ? '⌕' : '✳'}</div><strong>${query ? 'Nenhuma tarefa encontrada' : filter === 'completed' ? 'Ainda sem tarefas concluídas' : filter === 'pending' ? 'Tudo em dia por aqui!' : 'Seu planejamento começa aqui'}</strong><p>${query ? 'Tente outro termo de busca.' : 'Adicione uma tarefa e acompanhe seu progresso.'}</p></div>`;
+  }).join('') : `<div class="empty-state"><div class="empty-icon">${query ? '⌕' : '✳'}</div><strong>${query ? 'Nenhuma tarefa encontrada' : filter === 'completed' ? 'Ainda sem tarefas concluídas' : filter === 'pending' ? 'Tudo em dia por aqui!' : 'Seu planejamento começa aqui'}</strong><p>${query ? 'Tente outro termo de busca.' : canManage ? 'Adicione uma tarefa e acompanhe seu progresso.' : 'As tarefas enviadas pelos professores aparecem aqui.'}</p></div>`;
 }
 function showToast(message) {
   const toast = $('#toast'); toast.textContent = message; toast.classList.add('show');
@@ -258,7 +263,7 @@ showView();
 // As tarefas são carregadas primeiro: o primeiro pedido é o que cria a conta no banco.
 await loadTasks();
 if (account.admin) {
-  const { initAdmin } = await import('./admin.js?v=1');
+  const { initAdmin } = await import('./admin.js?v=2');
   admin = initAdmin({ api, showToast, escapeHtml, formatDate, today: dateToday, reloadTasks: loadTasks });
   if (location.hash === '#admin') showView();
 }

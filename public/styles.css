@@ -129,3 +129,7 @@ body{background:radial-gradient(ellipse at 85% 0%,#e6f2e7 0,transparent 34%),var
 @media(max-width:520px){.share-fields{grid-template-columns:1fr}.user-row{grid-template-columns:1fr;gap:8px}.user-actions{justify-content:flex-start}.admin-card{padding:14px}.dialog-body{padding:20px}}
 /* Em telas baixas, o menu cabe inteiro sem o cartao de incentivo. */
 @media(max-height:700px){.sidebar-tip{display:none}.sidebar .brand{margin-bottom:32px}}
+
+/* Quem nao e administrador so ve e conclui tarefas. */
+.read-only #new-task-button,.read-only #new-task-list-button,.read-only #clear-completed,.read-only .task-actions{display:none}
+.admin-empty{margin:8px 0 0;font-size:11px;opacity:.7}

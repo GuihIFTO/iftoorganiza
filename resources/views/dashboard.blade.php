@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
-<body>
+<body class="read-only">
   <div class="app-shell">
     <aside class="sidebar">
       <a class="brand" href="#inicio" aria-label="IFTO Organiza, início">
@@ -67,6 +67,7 @@
             <button class="primary-button" type="submit">Enviar para todos</button>
           </div>
         </form>
+        <div class="admin-card"><h3>Tarefas enviadas</h3><div id="shared-list" aria-live="polite"></div></div>
         <div class="admin-card"><h3>Usuários</h3><div id="user-list" aria-live="polite"></div></div>
       </section>
       <footer class="page-footer">Feito para facilitar sua jornada de estudos <span>·</span> IFTO Organiza</footer>
@@ -98,7 +99,7 @@
       window.organizaThemeReady = true;
     })();
   </script>
-  <script type="module" src="app.js?v=3"></script>
+  <script type="module" src="app.js?v=4"></script>
 </body>
 </html>
 

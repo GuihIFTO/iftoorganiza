@@ -24,13 +24,15 @@ O IFTO Organiza ajuda você a controlar trabalhos, provas e atividades da escola
 
 ## 4. Criar uma tarefa
 
+Somente administradores criam, editam e excluem tarefas. Se você é aluno, as tarefas enviadas pelos administradores aparecem na sua lista e você marca o que concluiu (seção 6).
+
 1. Clique em **Nova tarefa**.
 2. Preencha **Título** (até 100 caracteres), **Disciplina** (até 60) e **Prazo de entrega**.
 3. Clique em **Salvar tarefa**.
 
 A tarefa aparece na lista como Pendente. Se faltar algum campo, o sistema avisa e mantém a janela aberta, sem perder o que você digitou.
 
-## 5. Editar uma tarefa
+## 5. Editar uma tarefa (administradores)
 
 1. Na linha da tarefa, clique no lápis (**✎**).
 2. Altere o que precisar.
@@ -40,7 +42,7 @@ A tarefa aparece na lista como Pendente. Se faltar algum campo, o sistema avisa 
 
 Marque a caixinha no início da linha. A tarefa passa para Concluída e o progresso sobe. Para voltar atrás, desmarque a caixinha.
 
-## 7. Excluir tarefas
+## 7. Excluir tarefas (administradores)
 
 - **Uma tarefa:** clique no ícone de apagar (**⌫**) na linha e confirme em **Sim, excluir**. Não dá para desfazer.
 - **Todas as concluídas:** clique em **Limpar concluídas**, acima da lista, e confirme.
@@ -66,7 +68,8 @@ Clique em **Sair**. Em computadores compartilhados, sempre saia ao terminar.
 Aparece só para administradores: contas `@ifto.edu.br` (professores e servidores) e e-mails indicados pela equipe do projeto. Clique em **Administração** no menu lateral.
 
 - **Resumo:** quantos usuários e tarefas existem, pendentes e concluídas.
-- **Nova tarefa para todos:** preencha título, disciplina e prazo, clique em **Enviar para todos** e confirme. Cada pessoa recebe a sua cópia e pode concluir, editar ou excluir sem afetar as outras. Quem entrar pela primeira vez até o prazo também recebe.
+- **Nova tarefa para todos:** preencha título, disciplina e prazo, clique em **Enviar para todos** e confirme. Cada pessoa recebe a sua cópia e marca como concluída sem afetar as outras. Quem entrar pela primeira vez até o prazo também recebe.
+- **Tarefas enviadas:** lista o que já foi enviado para todos. **Remover** tira a tarefa da lista de todos, depois da confirmação.
 - **Ver tarefas:** mostra as tarefas de um usuário, sem permitir alterar.
 - **Excluir:** apaga a conta e as tarefas do usuário, depois da confirmação. Não dá para desfazer. Se a pessoa entrar de novo, começa com uma conta vazia. Contas de administrador não podem ser excluídas.
 

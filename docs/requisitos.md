@@ -12,8 +12,8 @@ Oferecer uma aplicação web em que o estudante, usando sua conta institucional,
 
 | Ator | Descrição |
 | --- | --- |
-| Estudante ou servidor do IFTO | Tem conta Google institucional (`@ifto.edu.br` ou subdomínio, como `@estudante.ifto.edu.br`). Gerencia as próprias tarefas. |
-| Administrador | Professor ou servidor com conta `@ifto.edu.br`, ou e-mail indicado pela equipe. Acompanha os usuários, envia tarefas para todos e exclui contas. |
+| Estudante ou servidor do IFTO | Tem conta Google institucional (`@ifto.edu.br` ou subdomínio, como `@estudante.ifto.edu.br`). Consulta as próprias tarefas e marca o que concluiu. |
+| Administrador | Professor ou servidor com conta `@ifto.edu.br`, ou e-mail indicado pela equipe. Cria, edita e exclui as próprias tarefas, acompanha os usuários, envia tarefas para todos e exclui contas. |
 | Responsável técnico | Mantém a hospedagem (InfinityFree), o banco (MySQL) e a configuração do login do Google. |
 
 ## 4. Requisitos funcionais
@@ -23,12 +23,12 @@ Oferecer uma aplicação web em que o estudante, usando sua conta institucional,
 | RF01 | O sistema deve permitir entrar com uma conta Google institucional do IFTO. |
 | RF02 | O sistema deve recusar contas que não sejam institucionais do IFTO, mostrando uma mensagem orientando a escolher a conta correta. |
 | RF03 | O sistema deve permitir sair da conta. |
-| RF04 | O sistema deve permitir cadastrar uma tarefa com título, disciplina e prazo de entrega. |
+| RF04 | O sistema deve permitir que o administrador cadastre uma tarefa com título, disciplina e prazo de entrega. |
 | RF05 | O sistema deve listar as tarefas do usuário logado. |
-| RF06 | O sistema deve permitir editar título, disciplina e prazo de uma tarefa. |
+| RF06 | O sistema deve permitir que o administrador edite título, disciplina e prazo de uma tarefa. |
 | RF07 | O sistema deve permitir marcar uma tarefa como concluída e voltar para pendente. |
-| RF08 | O sistema deve permitir excluir uma tarefa, pedindo confirmação. |
-| RF09 | O sistema deve permitir excluir de uma vez todas as tarefas concluídas, pedindo confirmação. |
+| RF08 | O sistema deve permitir que o administrador exclua uma tarefa, pedindo confirmação. |
+| RF09 | O sistema deve permitir que o administrador exclua de uma vez todas as tarefas concluídas, pedindo confirmação. |
 | RF10 | O sistema deve permitir filtrar as tarefas por situação (todas, pendentes, concluídas). |
 | RF11 | O sistema deve permitir buscar tarefas pelo título ou pela disciplina. |
 | RF12 | O sistema deve permitir ordenar as tarefas por prazo (mais próximas ou mais distantes). |
@@ -43,6 +43,7 @@ Oferecer uma aplicação web em que o estudante, usando sua conta institucional,
 | RF21 | O administrador deve poder ver as tarefas de um usuário, sem alterá-las. |
 | RF22 | O administrador deve poder excluir um usuário e as tarefas dele, com confirmação. |
 | RF23 | O administrador deve poder enviar uma tarefa para todos os usuários, com confirmação. |
+| RF24 | O administrador deve poder ver as tarefas enviadas para todos e removê-las de todas as listas, com confirmação. |
 
 ## 5. Regras de negócio
 
@@ -57,6 +58,7 @@ Oferecer uma aplicação web em que o estudante, usando sua conta institucional,
 | RN07 | São administradores as contas com e-mail do domínio `ifto.edu.br`, sem subdomínio, e os e-mails configurados no servidor. |
 | RN08 | Contas de administrador não podem ser excluídas pelo painel. |
 | RN09 | Uma tarefa enviada para todos vira uma cópia em cada conta, e quem entrar pela primeira vez até o prazo também a recebe. |
+| RN10 | Quem não é administrador só pode consultar as próprias tarefas e marcá-las como concluídas ou pendentes. |
 
 ## 6. Requisitos não funcionais
 
@@ -77,23 +79,24 @@ Oferecer uma aplicação web em que o estudante, usando sua conta institucional,
 | --- | --- | --- | --- |
 | UC01 | Entrar no sistema | Estudante | RF01, RF02, RN05 |
 | UC02 | Sair do sistema | Estudante | RF03 |
-| UC03 | Cadastrar tarefa | Estudante | RF04, RN02, RN03, RN04 |
-| UC04 | Editar tarefa | Estudante | RF06, RN01 |
+| UC03 | Cadastrar tarefa | Administrador | RF04, RN02, RN03, RN04 |
+| UC04 | Editar tarefa | Administrador | RF06, RN01 |
 | UC05 | Concluir ou reabrir tarefa | Estudante | RF07, RN01 |
-| UC06 | Excluir tarefa | Estudante | RF08, RN01 |
-| UC07 | Limpar tarefas concluídas | Estudante | RF09, RN01 |
+| UC06 | Excluir tarefa | Administrador | RF08, RN01 |
+| UC07 | Limpar tarefas concluídas | Administrador | RF09, RN01 |
 | UC08 | Consultar tarefas (filtrar, buscar, ordenar) | Estudante | RF05, RF10, RF11, RF12, RF14 |
 | UC09 | Acompanhar progresso | Estudante | RF13 |
 | UC10 | Consultar usuários e tarefas | Administrador | RF19, RF20, RF21, RN07 |
 | UC11 | Excluir usuário | Administrador | RF22, RN08 |
 | UC12 | Enviar tarefa para todos | Administrador | RF23, RN02, RN09 |
+| UC13 | Remover tarefa enviada | Administrador | RF24 |
 
 ### UC03: Cadastrar tarefa
 
-- **Pré-condição:** o estudante está logado.
+- **Pré-condição:** o administrador está logado.
 - **Fluxo principal:** (1) clica em "Nova tarefa"; (2) informa título, disciplina e prazo; (3) clica em "Salvar tarefa"; (4) o sistema valida, grava no banco e mostra a tarefa na lista como pendente.
 - **Fluxo alternativo:** se algum campo estiver vazio ou inválido, o sistema mantém a janela aberta, mostra a mensagem de erro e não perde o que foi digitado.
-- **Pós-condição:** a tarefa existe no banco, ligada à conta do estudante.
+- **Pós-condição:** a tarefa existe no banco, ligada à conta do administrador.
 
 ## 8. Modelo de dados
 

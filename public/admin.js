@@ -5,6 +5,8 @@ export function initAdmin({ api, showToast, escapeHtml, formatDate, today, reloa
   const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
   const form = $('#share-form');
   const userList = $('#user-list');
+  const sharedList = $('#shared-list');
+  let shared = [];
   const tasksDialog = $('#user-tasks-dialog');
   const confirmDialog = $('#admin-confirm');
   let users = [];
@@ -31,15 +33,42 @@ export function initAdmin({ api, showToast, escapeHtml, formatDate, today, reloa
     </article>`).join('');
   }
 
+  function renderShared() {
+    sharedList.innerHTML = shared.length ? shared.map((task) => `<article class="user-row">
+      <div class="user-info"><strong>${escapeHtml(task.title)}</strong><span>${escapeHtml(task.subject)}</span></div>
+      <div class="user-count">Prazo: ${formatDate(task.dueDate)}</div>
+      <div class="user-actions"><button type="button" class="text-button" data-delete-shared="${escapeHtml(task.id)}">Remover</button></div>
+    </article>`).join('') : '<p class="admin-empty">Nenhuma tarefa enviada ainda.</p>';
+  }
+
   async function load() {
     form.elements.dueDate.min = today();
     try {
-      users = await api('/api/admin/users');
+      [users, shared] = await Promise.all([api('/api/admin/users'), api('/api/admin/tasks')]);
       renderUsers();
+      renderShared();
     } catch (error) {
       userList.textContent = error.message;
     }
   }
+
+  async function removeShared(task) {
+    const confirmed = await ask(`Remover "${task.title}"?`, 'A tarefa sai da lista de todas as contas, inclusive de quem já concluiu.', 'Sim, remover', 'danger-button');
+    if (!confirmed) return;
+    try {
+      await api(`/api/admin/tasks/${encodeURIComponent(task.id)}`, 'DELETE');
+      showToast('Tarefa removida de todas as listas.');
+    } catch (error) {
+      showToast(error.message);
+    }
+    await Promise.all([load(), reloadTasks()]);
+  }
+
+  sharedList.addEventListener('click', (event) => {
+    const id = event.target.closest('[data-delete-shared]')?.dataset.deleteShared;
+    const task = shared.find((item) => item.id === id);
+    if (task) removeShared(task);
+  });
 
   async function showTasks(user) {
     const list = $('#user-tasks-list');
