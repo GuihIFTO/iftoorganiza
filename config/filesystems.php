@@ -33,7 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // O app não guarda arquivos: sem a rota /storage que o Laravel criaria.
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],

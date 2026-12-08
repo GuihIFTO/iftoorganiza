@@ -79,26 +79,7 @@
   <dialog class="task-dialog" id="user-tasks-dialog" aria-labelledby="user-tasks-title"><div class="dialog-body"><div class="dialog-head"><div><div class="eyebrow"><span class="eyebrow-line"></span> TAREFAS DE</div><h2 id="user-tasks-title"></h2></div><button class="icon-button" type="button" id="close-user-tasks" aria-label="Fechar">×</button></div><div class="user-tasks" id="user-tasks-list"></div></div></dialog>
   <dialog class="confirm-dialog" id="admin-confirm" aria-labelledby="admin-confirm-title"><form method="dialog"><div class="confirm-mark">!</div><h2 id="admin-confirm-title"></h2><p></p><div class="form-actions"><button class="secondary-button" value="no">Cancelar</button><button id="admin-confirm-ok" value="yes"></button></div></form></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script>
-    (() => {
-      const key = 'organizaestudos-theme';
-      const button = document.getElementById('theme-toggle');
-      const apply = (theme) => {
-        const dark = theme === 'dark';
-        document.body.classList.toggle('theme-dark', dark);
-        button.setAttribute('aria-pressed', String(dark));
-        button.setAttribute('aria-label', dark ? 'Ativar modo claro' : 'Ativar modo escuro');
-        document.getElementById('theme-color-meta').content = dark ? '#0c110e' : '#f1f5ef';
-      };
-      apply(localStorage.getItem(key) || 'light');
-      button.addEventListener('click', () => {
-        const next = document.body.classList.contains('theme-dark') ? 'light' : 'dark';
-        localStorage.setItem(key, next);
-        apply(next);
-      });
-      window.organizaThemeReady = true;
-    })();
-  </script>
+  <script src="theme.js?v=1"></script>
   <script type="module" src="app.js?v=4"></script>
 </body>
 </html>
