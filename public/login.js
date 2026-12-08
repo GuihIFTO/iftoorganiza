@@ -13,10 +13,20 @@ script.addEventListener('load', () => {
         const response = await fetch('/api/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ credential }),
+          body: JSON.stringify({ credential, turnstile: window.turnstile?.getResponse() }),
         });
         if (response.ok) {
           location.replace('/');
+          return;
+        }
+        // O código da Cloudflare vale uma vez: qualquer recusa pede uma nova verificação.
+        window.turnstile?.reset();
+        if (response.status === 422) {
+          status.textContent = 'Conclua a verificação da Cloudflare e clique em continuar com o Google outra vez.';
+          return;
+        }
+        if (response.status === 429) {
+          status.textContent = 'Muitas tentativas seguidas. Aguarde um minuto.';
           return;
         }
         if (response.status === 403) {

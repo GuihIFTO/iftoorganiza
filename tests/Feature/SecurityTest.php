@@ -2,12 +2,13 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\FakesGoogleLogin;
 use Tests\TestCase;
 
 class SecurityTest extends TestCase
 {
-    use FakesGoogleLogin;
+    use FakesGoogleLogin, RefreshDatabase;
 
     protected function setUp(): void
     {
@@ -26,7 +27,9 @@ class SecurityTest extends TestCase
 
             $policy = $response->headers->get('Content-Security-Policy');
             $this->assertStringContainsString("frame-ancestors 'none'", $policy);
-            $this->assertStringContainsString("script-src 'self' https://accounts.google.com/gsi/client;", $policy);
+            $this->assertStringContainsString(
+                "script-src 'self' https://accounts.google.com/gsi/client https://challenges.cloudflare.com;", $policy,
+            );
         }
     }
 
@@ -34,6 +37,31 @@ class SecurityTest extends TestCase
     {
         $this->get('/api/tasks', ['Origin' => 'https://site-falso.example'])
             ->assertHeaderMissing('Access-Control-Allow-Origin');
+    }
+
+    public function test_pedidos_demais_de_uma_conta_sao_recusados_sem_afetar_as_outras(): void
+    {
+        $this->signedIn();
+
+        for ($i = 0; $i < 120; $i++) {
+            $this->getJson('/api/tasks')->assertOk();
+        }
+
+        $this->getJson('/api/tasks')->assertStatus(429)
+            ->assertJson(['message' => 'Muitos pedidos seguidos. Aguarde um minuto.']);
+        $this->signedIn(['sub' => 'usuario-2', 'email' => 'outra@estudante.ifto.edu.br'])
+            ->getJson('/api/tasks')->assertOk();
+    }
+
+    public function test_login_aceita_uma_turma_inteira_e_barra_o_exagero(): void
+    {
+        $attempt = fn () => $this->postJson('/api/login', ['credential' => 'teste'], ['Origin' => self::ORIGIN]);
+
+        for ($i = 0; $i < 120; $i++) {
+            $attempt()->assertStatus(401);
+        }
+
+        $attempt()->assertStatus(429);
     }
 
     public function test_rotas_sem_uso_nao_existem(): void

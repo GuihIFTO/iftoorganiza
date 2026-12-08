@@ -7,7 +7,10 @@
   <title>Entrar | IFTO Organiza</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/login.css">
-  <script src="/login.js" defer></script>
+  @if ($turnstileKey)
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  @endif
+  <script src="/login.js?v=2" defer></script>
 </head>
 <body>
   <main class="login-card">
@@ -18,6 +21,10 @@
     <p class="eyebrow">ORGANIZAÇÃO ACADÊMICA</p>
     <h1>Seu espaço de estudos</h1>
     <p>Entre com sua conta institucional do IFTO, como <strong>@estudante.ifto.edu.br</strong> ou <strong>@ifto.edu.br</strong>. O acesso é automático.</p>
+    @if ($turnstileKey)
+    <p>Conclua a verificação abaixo antes de continuar com o Google.</p>
+    <div class="cf-turnstile" data-sitekey="{{ $turnstileKey }}" data-language="pt-br"></div>
+    @endif
     <div id="google-login" data-client-id="{{ $clientId }}" data-nonce="{{ $nonce }}"></div>
     <p id="login-status" role="status" aria-live="polite">Carregando o login do Google…</p>
     <p><a href="/privacidade">Política de privacidade</a></p>

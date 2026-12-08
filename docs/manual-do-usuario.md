@@ -10,7 +10,7 @@ O IFTO Organiza ajuda você a controlar trabalhos, provas e atividades da escola
 ## 2. Entrar no sistema
 
 1. Abra https://iftoorganiza.infinityfree.io/.
-2. Clique em **Continuar com o Google** e escolha sua conta do IFTO.
+2. Se aparecer a verificação da Cloudflare, conclua primeiro. Depois clique em **Continuar com o Google** e escolha sua conta do IFTO.
 3. Você será levado ao painel.
 
 **Apareceu "Escolha uma conta institucional do IFTO"?** Você escolheu uma conta que não é do IFTO. Clique de novo no botão e selecione a conta correta.

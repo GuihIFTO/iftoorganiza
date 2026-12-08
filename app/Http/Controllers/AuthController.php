@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Services\GoogleIdentity;
+use App\Services\Turnstile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Cookie;
@@ -21,7 +22,7 @@ class AuthController extends Controller
 
     private const NO_STORE = ['Cache-Control' => 'no-store'];
 
-    public function __construct(private GoogleIdentity $google) {}
+    public function __construct(private GoogleIdentity $google, private Turnstile $turnstile) {}
 
     public function showLogin(Request $request): Response
     {
@@ -32,7 +33,11 @@ class AuthController extends Controller
         $nonce = (string) Str::uuid();
 
         return response()
-            ->view('login', ['clientId' => config('services.google.client_id'), 'nonce' => $nonce], 200, [
+            ->view('login', [
+                'clientId' => config('services.google.client_id'),
+                'nonce' => $nonce,
+                'turnstileKey' => Turnstile::siteKey(),
+            ], 200, [
                 ...self::NO_STORE,
                 'Cross-Origin-Opener-Policy' => 'same-origin-allow-popups',
             ])
@@ -43,6 +48,11 @@ class AuthController extends Controller
     {
         if (! $this->sameOrigin($request)) {
             return response('', 403, self::NO_STORE);
+        }
+
+        // A tela só mostra o widget; quem obriga a verificação é o servidor.
+        if (! $this->turnstile->passes($request->json('turnstile'))) {
+            return response()->json(['message' => 'Complete a verificação antes de entrar.'], 422, self::NO_STORE);
         }
 
         $credential = $request->json('credential');

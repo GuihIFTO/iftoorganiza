@@ -16,11 +16,12 @@ Route::middleware(EnsureGoogleConfigured::class)->group(function () {
         Route::get('/entrar', 'showLogin');
         Route::get('/', 'dashboard');
         Route::get('/api/session', 'session');
-        Route::post('/api/login', 'login');
+        Route::post('/api/login', 'login')->middleware('throttle:login');
         Route::post('/api/logout', 'logout');
     });
 
-    Route::middleware(AuthenticateGoogle::class)->controller(TaskController::class)->group(function () {
+    // O limite vem depois do login, para ser contado por conta.
+    Route::middleware([AuthenticateGoogle::class, 'throttle:conta'])->controller(TaskController::class)->group(function () {
         Route::get('/api/tasks', 'index');
         // Até 18 algarismos: um número maior não cabe no banco e causaria erro 500.
         // Quem não é administrador usa esta rota só para concluir ou reabrir.
@@ -34,7 +35,7 @@ Route::middleware(EnsureGoogleConfigured::class)->group(function () {
         });
     });
 
-    Route::middleware([AuthenticateGoogle::class, EnsureAdmin::class])
+    Route::middleware([AuthenticateGoogle::class, 'throttle:conta', EnsureAdmin::class])
         ->prefix('api/admin')->controller(AdminController::class)->group(function () {
             Route::get('/users', 'users');
             Route::get('/users/{user}/tasks', 'userTasks')->where('user', '[0-9]{1,18}');
