@@ -76,6 +76,26 @@ class AdminTest extends TestCase
         $this->assertDatabaseMissing('tasks', ['id' => $task->id]);
     }
 
+    public function test_quem_foi_excluido_so_volta_se_entrar_de_novo(): void
+    {
+        $token = $this->token();
+        $this->signedIn()->getJson('/api/tasks')->assertOk();
+        $id = User::query()->where('google_id', 'usuario-1')->sole()->id;
+        $this->signedIn(self::PROFESSOR)->deleteJson("/api/admin/users/{$id}", [], ['Origin' => self::ORIGIN])
+            ->assertNoContent();
+
+        // A página é recarregada com o mesmo login de antes, sem entrar de novo.
+        $this->withUnencryptedCookie(self::SESSION, $token);
+        $this->getJson('/api/tasks')->assertUnauthorized();
+        $this->getJson('/api/session')->assertUnauthorized();
+        $this->get('/')->assertStatus(303)->assertHeader('Location', '/entrar');
+        $this->get('/entrar')->assertOk();
+        $this->assertDatabaseMissing('users', ['google_id' => 'usuario-1']);
+
+        $this->signedIn()->getJson('/api/tasks')->assertOk();
+        $this->assertDatabaseHas('users', ['google_id' => 'usuario-1']);
+    }
+
     public function test_conta_de_administrador_nao_pode_ser_excluida(): void
     {
         $admin = User::factory()->create(['email' => 'direcao@ifto.edu.br']);
@@ -90,7 +110,7 @@ class AdminTest extends TestCase
     {
         $student = User::factory()->create(['email' => 'aluna@estudante.ifto.edu.br']);
 
-        // São duas contas: a da aluna e a do próprio professor, criada neste pedido.
+        // São duas contas: a da aluna e a do próprio professor, criada no login.
         $this->signedIn(self::PROFESSOR)->postJson('/api/admin/tasks', $this->data(), ['Origin' => self::ORIGIN])
             ->assertCreated()->assertExactJson(['users' => 2]);
         SharedTask::create(['title' => 'Prova antiga', 'subject' => 'Redes', 'due_date' => today()->subDay()]);
@@ -121,11 +141,6 @@ class AdminTest extends TestCase
             ->assertForbidden();
 
         $this->assertDatabaseCount('shared_tasks', 0);
-    }
-
-    private function signedIn(array $claims = []): static
-    {
-        return $this->withCredentials()->withUnencryptedCookie(self::SESSION, $this->token($claims));
     }
 
     private function data(): array

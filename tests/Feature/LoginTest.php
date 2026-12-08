@@ -2,13 +2,14 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\FakesGoogleLogin;
 use Tests\TestCase;
 
 class LoginTest extends TestCase
 {
-    use FakesGoogleLogin;
+    use FakesGoogleLogin, RefreshDatabase;
 
     protected function setUp(): void
     {

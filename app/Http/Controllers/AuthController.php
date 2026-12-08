@@ -57,6 +57,8 @@ class AuthController extends Controller
             return response('', 403, self::NO_STORE);
         }
 
+        User::register($claims);
+
         return response('', 204, self::NO_STORE)
             ->withCookie($this->cookie(self::SESSION, $credential, (int) ($claims['exp'] - time())))
             ->withCookie($this->cookie(self::NONCE, '', 0));
@@ -100,11 +102,13 @@ class AuthController extends Controller
         return response()->view('dashboard', [], 200, ['Cache-Control' => 'private, no-store']);
     }
 
+    /** Dados do login em uso, ou nulo se não houver login ou a conta tiver sido excluída. */
     private function account(Request $request): ?array
     {
         $claims = $this->google->verify($request->cookies->get(self::SESSION));
 
-        return $this->google->isInstitutional($claims) ? $claims : null;
+        return $this->google->isInstitutional($claims)
+            && User::query()->where('google_id', $claims['sub'])->exists() ? $claims : null;
     }
 
     private function sameOrigin(Request $request): bool

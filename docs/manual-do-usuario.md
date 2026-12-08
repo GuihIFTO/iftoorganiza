@@ -71,7 +71,7 @@ Aparece só para administradores: contas `@ifto.edu.br` (professores e servidore
 - **Nova tarefa para todos:** preencha título, disciplina e prazo, clique em **Enviar para todos** e confirme. Cada pessoa recebe a sua cópia e marca como concluída sem afetar as outras. Quem entrar pela primeira vez até o prazo também recebe.
 - **Tarefas enviadas:** lista o que já foi enviado para todos. **Remover** tira a tarefa da lista de todos, depois da confirmação.
 - **Ver tarefas:** mostra as tarefas de um usuário, sem permitir alterar.
-- **Excluir:** apaga a conta e as tarefas do usuário, depois da confirmação. Não dá para desfazer. Se a pessoa entrar de novo, começa com uma conta vazia. Contas de administrador não podem ser excluídas.
+- **Excluir:** apaga a conta e as tarefas do usuário, depois da confirmação. Não dá para desfazer. Quem foi excluído volta para a tela de entrada no próximo acesso. Se entrar de novo, começa com uma conta vazia. Contas de administrador não podem ser excluídas.
 
 ## 12. Dúvidas frequentes
 

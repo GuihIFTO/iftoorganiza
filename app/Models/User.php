@@ -20,6 +20,26 @@ class User extends Authenticatable
         return $this->hasMany(Task::class);
     }
 
+    /**
+     * Cria a conta, se ainda não existir. Só o login chama este método: assim uma
+     * conta excluída não volta sozinha. Só usar com dados de um login já conferido.
+     */
+    public static function register(array $claims): self
+    {
+        $user = self::firstOrCreate(
+            ['google_id' => $claims['sub']],
+            ['name' => $claims['name'] ?? $claims['email'], 'email' => $claims['email']],
+        );
+
+        // Conta nova recebe as tarefas enviadas para todos que ainda estão no prazo.
+        if ($user->wasRecentlyCreated) {
+            SharedTask::query()->whereDate('due_date', '>=', today())->get()
+                ->each(fn (SharedTask $task) => $task->copyTo($user));
+        }
+
+        return $user;
+    }
+
     public function isAdmin(): bool
     {
         return self::isAdminEmail($this->email);

@@ -34,6 +34,17 @@ trait FakesGoogleLogin
         )]);
     }
 
+    /** Entra de verdade pelo /api/login, que cria a conta, e guarda o cookie para o próximo pedido. */
+    private function signedIn(array $claims = []): static
+    {
+        $token = $this->token($claims);
+
+        $this->withCredentials()->withUnencryptedCookie(self::NONCE, 'nonce-1')
+            ->postJson('/api/login', ['credential' => $token], ['Origin' => self::ORIGIN]);
+
+        return $this->withUnencryptedCookie(self::SESSION, $token);
+    }
+
     private function token(array $changes = []): string
     {
         $claims = array_merge([

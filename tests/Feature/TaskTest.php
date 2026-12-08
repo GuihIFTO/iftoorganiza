@@ -57,7 +57,7 @@ class TaskTest extends TestCase
         $this->assertDatabaseCount('users', 0);
     }
 
-    public function test_primeiro_acesso_cadastra_o_usuario_uma_unica_vez(): void
+    public function test_login_cadastra_o_usuario_uma_unica_vez(): void
     {
         $this->signedIn()->getJson('/api/tasks')->assertOk()->assertExactJson([]);
         $this->signedIn(['name' => 'Nome Novo'])->getJson('/api/tasks')->assertOk();
@@ -176,11 +176,6 @@ class TaskTest extends TestCase
 
         $this->assertDatabaseCount('tasks', 1);
         $this->assertDatabaseHas('tasks', ['imported_id' => 'antiga-1', 'completed' => true]);
-    }
-
-    private function signedIn(array $claims = []): static
-    {
-        return $this->withCredentials()->withUnencryptedCookie(self::SESSION, $this->token($claims));
     }
 
     private function data(array $changes = []): array

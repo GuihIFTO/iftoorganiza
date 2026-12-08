@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\SharedTask;
 use App\Models\User;
 use App\Services\GoogleIdentity;
 use Closure;
@@ -28,20 +27,17 @@ class AuthenticateGoogle
             return response()->json(['message' => 'Entre novamente.'], 401, ['Cache-Control' => 'no-store']);
         }
 
-        $user = User::firstOrCreate(
-            ['google_id' => $claims['sub']],
-            ['name' => $claims['name'] ?? $claims['email'], 'email' => $claims['email']],
-        );
+        // Sem cadastro, a conta foi excluída: só um novo login a cria de novo.
+        $user = User::query()->where('google_id', $claims['sub'])->first();
+
+        if (! $user) {
+            return response()->json(['message' => 'Entre novamente.'], 401, ['Cache-Control' => 'no-store']);
+        }
+
         $user->fill(['name' => $claims['name'] ?? $claims['email'], 'email' => $claims['email']]);
 
         if ($user->isDirty()) {
             $user->save();
-        }
-
-        // Conta nova recebe as tarefas enviadas para todos que ainda estão no prazo.
-        if ($user->wasRecentlyCreated) {
-            SharedTask::query()->whereDate('due_date', '>=', today())->get()
-                ->each(fn (SharedTask $task) => $task->copyTo($user));
         }
 
         $request->setUserResolver(fn () => $user);
