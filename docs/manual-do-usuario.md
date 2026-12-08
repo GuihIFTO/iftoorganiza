@@ -61,9 +61,18 @@ Clique no botão de sol e lua no canto superior. O tema escolhido fica guardado 
 
 Clique em **Sair**. Em computadores compartilhados, sempre saia ao terminar.
 
-## 11. Dúvidas frequentes
+## 11. Administração
 
-**Minhas tarefas aparecem para outras pessoas?** Não. Cada conta vê só as próprias tarefas.
+Aparece só para administradores: contas `@ifto.edu.br` (professores e servidores) e e-mails indicados pela equipe do projeto. Clique em **Administração** no menu lateral.
+
+- **Resumo:** quantos usuários e tarefas existem, pendentes e concluídas.
+- **Nova tarefa para todos:** preencha título, disciplina e prazo, clique em **Enviar para todos** e confirme. Cada pessoa recebe a sua cópia e pode concluir, editar ou excluir sem afetar as outras. Quem entrar pela primeira vez até o prazo também recebe.
+- **Ver tarefas:** mostra as tarefas de um usuário, sem permitir alterar.
+- **Excluir:** apaga a conta e as tarefas do usuário, depois da confirmação. Não dá para desfazer. Se a pessoa entrar de novo, começa com uma conta vazia. Contas de administrador não podem ser excluídas.
+
+## 12. Dúvidas frequentes
+
+**Minhas tarefas aparecem para outras pessoas?** Outros alunos não veem. Os administradores (professores, servidores e indicados pela equipe do projeto) podem ver.
 
 **Usei uma versão antiga e minhas tarefas sumiram.** Elas são enviadas para o banco no primeiro acesso depois da atualização. Recarregue a página. Se aparecer um aviso de que algumas não foram enviadas, recarregue de novo.
 

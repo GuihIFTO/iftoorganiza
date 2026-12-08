@@ -13,7 +13,8 @@ Oferecer uma aplicação web em que o estudante, usando sua conta institucional,
 | Ator | Descrição |
 | --- | --- |
 | Estudante ou servidor do IFTO | Tem conta Google institucional (`@ifto.edu.br` ou subdomínio, como `@estudante.ifto.edu.br`). Gerencia as próprias tarefas. |
-| Administrador | Mantém a hospedagem (InfinityFree), o banco (MySQL) e a configuração do login do Google. Não usa a tela do sistema. |
+| Administrador | Professor ou servidor com conta `@ifto.edu.br`, ou e-mail indicado pela equipe. Acompanha os usuários, envia tarefas para todos e exclui contas. |
+| Responsável técnico | Mantém a hospedagem (InfinityFree), o banco (MySQL) e a configuração do login do Google. |
 
 ## 4. Requisitos funcionais
 
@@ -37,17 +38,25 @@ Oferecer uma aplicação web em que o estudante, usando sua conta institucional,
 | RF16 | O sistema deve mostrar o nome e a foto da conta Google no painel. |
 | RF17 | O sistema deve importar para o banco as tarefas que a versão anterior guardava no navegador, sem duplicar. |
 | RF18 | O sistema deve ter uma página de política de privacidade acessível sem login. |
+| RF19 | O sistema deve mostrar um painel de administração somente para administradores. |
+| RF20 | O administrador deve ver a lista de usuários com a quantidade de tarefas pendentes e concluídas. |
+| RF21 | O administrador deve poder ver as tarefas de um usuário, sem alterá-las. |
+| RF22 | O administrador deve poder excluir um usuário e as tarefas dele, com confirmação. |
+| RF23 | O administrador deve poder enviar uma tarefa para todos os usuários, com confirmação. |
 
 ## 5. Regras de negócio
 
 | Código | Regra |
 | --- | --- |
-| RN01 | Cada usuário só vê, altera e exclui as próprias tarefas. |
+| RN01 | Cada usuário só altera e exclui as próprias tarefas, e só os administradores veem as dos outros. |
 | RN02 | Título tem no máximo 100 caracteres, disciplina no máximo 60, e título, disciplina e prazo são obrigatórios. |
 | RN03 | O prazo deve ser uma data válida no formato ano-mês-dia. |
 | RN04 | Uma tarefa nova começa como pendente. |
 | RN05 | Só são aceitas contas Google com e-mail verificado e domínio `ifto.edu.br` ou subdomínio dele. |
 | RN06 | A importação aceita até 500 tarefas por pedido, ignora as inválidas e não repete uma tarefa já importada. |
+| RN07 | São administradores as contas com e-mail do domínio `ifto.edu.br`, sem subdomínio, e os e-mails configurados no servidor. |
+| RN08 | Contas de administrador não podem ser excluídas pelo painel. |
+| RN09 | Uma tarefa enviada para todos vira uma cópia em cada conta, e quem entrar pela primeira vez até o prazo também a recebe. |
 
 ## 6. Requisitos não funcionais
 
@@ -75,6 +84,9 @@ Oferecer uma aplicação web em que o estudante, usando sua conta institucional,
 | UC07 | Limpar tarefas concluídas | Estudante | RF09, RN01 |
 | UC08 | Consultar tarefas (filtrar, buscar, ordenar) | Estudante | RF05, RF10, RF11, RF12, RF14 |
 | UC09 | Acompanhar progresso | Estudante | RF13 |
+| UC10 | Consultar usuários e tarefas | Administrador | RF19, RF20, RF21, RN07 |
+| UC11 | Excluir usuário | Administrador | RF22, RN08 |
+| UC12 | Enviar tarefa para todos | Administrador | RF23, RN02, RN09 |
 
 ### UC03: Cadastrar tarefa
 
@@ -88,6 +100,8 @@ Oferecer uma aplicação web em que o estudante, usando sua conta institucional,
 **users**: `id`, `google_id`, nome, e-mail e datas de criação e atualização.
 
 **tasks**: `id`, `user_id` (chave estrangeira para `users`, com exclusão em cascata), `title` (100), `subject` (60), `due_date`, `completed` (padrão falso), `imported_id` (opcional, único por usuário) e datas de criação e atualização.
+
+**shared_tasks** (tarefas enviadas para todos): `id`, `title` (100), `subject` (60), `due_date` e datas de criação e atualização.
 
 Relação: um usuário tem muitas tarefas.
 

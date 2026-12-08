@@ -52,7 +52,7 @@ class LoginTest extends TestCase
         $this->withUnencryptedCookie(self::SESSION, $token)->get('/entrar')
             ->assertStatus(303)->assertHeader('Location', '/');
         $this->withCredentials()->withUnencryptedCookie(self::SESSION, $token)->getJson('/api/session')
-            ->assertOk()->assertExactJson(['id' => 'usuario-1', 'name' => 'Estudante Teste', 'picture' => null]);
+            ->assertOk()->assertExactJson(['id' => 'usuario-1', 'name' => 'Estudante Teste', 'picture' => null, 'admin' => false]);
     }
 
     #[DataProvider('tokensRecusados')]

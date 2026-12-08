@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Services\GoogleIdentity;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -85,6 +86,8 @@ class AuthController extends Controller
             'id' => $claims['sub'],
             'name' => $claims['name'] ?? null,
             'picture' => $claims['picture'] ?? null,
+            // Só decide o que a tela mostra; a API de administração confere de novo.
+            'admin' => User::isAdminEmail($claims['email']),
         ], 200, self::NO_STORE);
     }
 

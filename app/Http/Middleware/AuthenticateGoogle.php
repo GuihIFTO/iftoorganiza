@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\SharedTask;
 use App\Models\User;
 use App\Services\GoogleIdentity;
 use Closure;
@@ -35,6 +36,12 @@ class AuthenticateGoogle
 
         if ($user->isDirty()) {
             $user->save();
+        }
+
+        // Conta nova recebe as tarefas enviadas para todos que ainda estão no prazo.
+        if ($user->wasRecentlyCreated) {
+            SharedTask::query()->whereDate('due_date', '>=', today())->get()
+                ->each(fn (SharedTask $task) => $task->copyTo($user));
         }
 
         $request->setUserResolver(fn () => $user);

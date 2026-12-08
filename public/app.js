@@ -32,6 +32,7 @@ let query = '';
 let sortAscending = true;
 let pendingDeleteId = null;
 let toastTimer;
+let admin = null;
 async function api(path, method = 'GET', data) {
   const options = { method, cache: 'no-store', headers: { Accept: 'application/json' } };
   if (data) {
@@ -214,16 +215,19 @@ const views = {
   todas: { title: 'Todas as tarefas', filter: 'all' },
   pendentes: { title: 'Pendentes', filter: 'pending' },
   concluidas: { title: 'Concluídas', filter: 'completed' },
+  admin: { title: 'Administração' },
 };
 function showView() {
   const hash = location.hash.slice(1);
-  const name = Object.hasOwn(views, hash) ? hash : 'inicio';
+  let name = Object.hasOwn(views, hash) ? hash : 'inicio';
+  if (name === 'admin' && !admin) name = 'inicio';
   const view = views[name];
-  $('.main-content').dataset.view = view.filter ? 'lista' : 'inicio';
+  $('.main-content').dataset.view = view.filter ? 'lista' : name;
   document.querySelectorAll('.nav-link').forEach((link) => link.classList.toggle('active', link.dataset.view === name));
   $('#view-title').textContent = view.title;
   filter = view.filter ?? 'all';
   render();
+  if (name === 'admin') admin.load();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 window.addEventListener('hashchange', showView);
@@ -251,4 +255,10 @@ document.addEventListener('keydown', (event) => {
 });
 $('#today-label').textContent = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date()).replace('.', '');
 showView();
-loadTasks();
+// As tarefas são carregadas primeiro: o primeiro pedido é o que cria a conta no banco.
+await loadTasks();
+if (account.admin) {
+  const { initAdmin } = await import('./admin.js?v=1');
+  admin = initAdmin({ api, showToast, escapeHtml, formatDate, today: dateToday, reloadTasks: loadTasks });
+  if (location.hash === '#admin') showView();
+}

@@ -1,6 +1,6 @@
 # IFTO Organiza
 
-Organizador de tarefas acadêmicas com cadastro, edição, conclusão, exclusão, busca e filtros. Cada estudante entra com a conta institucional do IFTO e vê só as próprias tarefas.
+Organizador de tarefas acadêmicas com cadastro, edição, conclusão, exclusão, busca e filtros. Cada estudante entra com a conta institucional do IFTO e vê só as próprias tarefas. Administradores têm um painel para acompanhar os usuários.
 
 Site publicado em https://iftoorganiza.infinityfree.io/.
 
@@ -8,12 +8,13 @@ Site publicado em https://iftoorganiza.infinityfree.io/.
 
 Este repositório é uma aplicação **Laravel 13 (PHP 8.4+)**. O backend cuida de:
 
-- **Rotas e controllers**: [`routes/web.php`](routes/web.php), `AuthController` (login e sessão) e `TaskController` (API das tarefas), em [`app/Http/Controllers`](app/Http/Controllers).
-- **Banco de dados**: Eloquent (`User` e `Task` em [`app/Models`](app/Models)) com migrations em [`database/migrations`](database/migrations). Em produção usa MySQL, e localmente usa SQLite.
+- **Rotas e controllers**: [`routes/web.php`](routes/web.php), `AuthController` (login e sessão), `TaskController` (API das tarefas) e `AdminController` (painel do administrador), em [`app/Http/Controllers`](app/Http/Controllers).
+- **Banco de dados**: Eloquent (`User`, `Task` e `SharedTask` em [`app/Models`](app/Models)) com migrations em [`database/migrations`](database/migrations). Em produção usa MySQL, e localmente usa SQLite.
 - **Validação**: `TaskRequest` (Form Request) e `TaskResource` (API Resource).
 - **Autenticação**: login com Google Workspace (`@ifto.edu.br` e subdomínios, como `@estudante.ifto.edu.br`), validado no servidor por `GoogleIdentity` e pelos middlewares `AuthenticateGoogle` e `EnsureGoogleConfigured`. A sessão fica em cookie HttpOnly.
+- **Administradores**: contas `@ifto.edu.br` (sem subdomínio) e os e-mails listados em `ADMIN_EMAILS` no `.env`. O middleware `EnsureAdmin` confere a permissão em cada pedido.
 - **Views**: Blade em [`resources/views`](resources/views) (`login`, `dashboard` e `privacidade`), com CSS e JavaScript em [`public`](public).
-- **Testes**: PHPUnit em [`tests/Feature`](tests/Feature) (`LoginTest` e `TaskTest`).
+- **Testes**: PHPUnit em [`tests/Feature`](tests/Feature) (`LoginTest`, `TaskTest` e `AdminTest`).
 
 ### API
 
@@ -27,6 +28,10 @@ Este repositório é uma aplicação **Laravel 13 (PHP 8.4+)**. O backend cuida 
 | POST | `/api/tasks/import` | Importa tarefas que estavam no navegador (versão antiga) |
 | POST | `/api/login`, `/api/logout` | Entra e sai da conta |
 | GET | `/api/session` | Dados da conta logada |
+| GET | `/api/admin/users` | Administrador: lista os usuários e a contagem de tarefas |
+| GET | `/api/admin/users/{id}/tasks` | Administrador: tarefas de um usuário |
+| DELETE | `/api/admin/users/{id}` | Administrador: exclui um usuário e as tarefas dele |
+| POST | `/api/admin/tasks` | Administrador: envia uma tarefa para todos |
 
 ### Rodando localmente
 

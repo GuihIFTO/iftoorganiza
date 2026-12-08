@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <div class="app-shell">
@@ -26,6 +26,7 @@
         <a class="nav-link" href="#todas" data-view="todas"><span class="nav-icon">▤</span> Todas as tarefas <span class="nav-count" id="all-count">0</span></a>
         <a class="nav-link" href="#pendentes" data-view="pendentes"><span class="nav-icon">◷</span> Pendentes <span class="nav-count" id="pending-count">0</span></a>
         <a class="nav-link" href="#concluidas" data-view="concluidas"><span class="nav-icon">✓</span> Concluídas</a>
+        <a class="nav-link" href="#admin" data-view="admin" id="admin-link" hidden><span class="nav-icon">⚙</span> Administração</a>
       </nav>
 
       <div class="sidebar-bottom">
@@ -53,12 +54,29 @@
         <div class="task-list" id="task-list" aria-live="polite"></div>
         <div class="footer-note"><span class="footer-spark">✳</span> Pequenos passos também levam longe. <span>Você está indo bem!</span></div>
       </section>
+      <section class="admin-section" aria-labelledby="admin-title">
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SOMENTE ADMINISTRADORES</div><h2 id="admin-title">Administração</h2></div></div>
+        <p class="admin-summary" id="admin-summary" aria-live="polite"></p>
+        <form class="admin-card" id="share-form">
+          <h3>Nova tarefa para todos</h3>
+          <p>Aparece na lista de cada conta, inclusive de quem entrar pela primeira vez até o prazo.</p>
+          <div class="share-fields">
+            <label>Título<input class="form-input" name="title" placeholder="Ex.: Prova de recuperação" maxlength="100" required></label>
+            <label>Disciplina<input class="form-input" name="subject" placeholder="Ex.: Matemática" maxlength="60" required></label>
+            <label>Prazo<input class="form-input" name="dueDate" type="date" required></label>
+            <button class="primary-button" type="submit">Enviar para todos</button>
+          </div>
+        </form>
+        <div class="admin-card"><h3>Usuários</h3><div id="user-list" aria-live="polite"></div></div>
+      </section>
       <footer class="page-footer">Feito para facilitar sua jornada de estudos <span>·</span> IFTO Organiza</footer>
     </main>
   </div>
 
   <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title"><form id="task-form"><div class="dialog-head"><div><div class="eyebrow"><span class="eyebrow-line"></span> ORGANIZE-SE</div><h2 id="dialog-title">Nova tarefa</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="Fechar">×</button></div><input type="hidden" id="task-id"><label class="field-label" for="task-title">Título da tarefa <span>*</span></label><input class="form-input" id="task-title" name="title" placeholder="Ex.: Trabalho de pesquisa" maxlength="100" required><label class="field-label" for="task-subject">Disciplina <span>*</span></label><input class="form-input" id="task-subject" name="subject" placeholder="Ex.: Língua Portuguesa" maxlength="60" required><label class="field-label" for="task-date">Prazo de entrega <span>*</span></label><input class="form-input" id="task-date" name="dueDate" type="date" required><div class="form-actions"><button class="secondary-button" type="button" id="cancel-dialog">Cancelar</button><button class="primary-button" type="submit"><span class="plus">✓</span> Salvar tarefa</button></div></form></dialog>
   <dialog class="confirm-dialog" id="confirm-dialog"><div class="confirm-mark">!</div><h2>Excluir tarefa?</h2><p>Essa tarefa será removida do seu planejamento. Não dá para desfazer essa ação.</p><div class="form-actions"><button class="secondary-button" id="cancel-delete">Manter tarefa</button><button class="danger-button" id="confirm-delete">Sim, excluir</button></div></dialog>
+  <dialog class="task-dialog" id="user-tasks-dialog" aria-labelledby="user-tasks-title"><div class="dialog-body"><div class="dialog-head"><div><div class="eyebrow"><span class="eyebrow-line"></span> TAREFAS DE</div><h2 id="user-tasks-title"></h2></div><button class="icon-button" type="button" id="close-user-tasks" aria-label="Fechar">×</button></div><div class="user-tasks" id="user-tasks-list"></div></div></dialog>
+  <dialog class="confirm-dialog" id="admin-confirm" aria-labelledby="admin-confirm-title"><form method="dialog"><div class="confirm-mark">!</div><h2 id="admin-confirm-title"></h2><p></p><div class="form-actions"><button class="secondary-button" value="no">Cancelar</button><button id="admin-confirm-ok" value="yes"></button></div></form></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     (() => {
@@ -80,7 +98,7 @@
       window.organizaThemeReady = true;
     })();
   </script>
-  <script type="module" src="app.js?v=2"></script>
+  <script type="module" src="app.js?v=3"></script>
 </body>
 </html>
 

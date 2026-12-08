@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TaskController;
 use App\Http\Middleware\AuthenticateGoogle;
+use App\Http\Middleware\EnsureAdmin;
 use App\Http\Middleware\EnsureGoogleConfigured;
 use Illuminate\Support\Facades\Route;
 
@@ -27,4 +29,12 @@ Route::middleware(EnsureGoogleConfigured::class)->group(function () {
         Route::put('/api/tasks/{task}', 'update')->where('task', '[0-9]{1,18}');
         Route::delete('/api/tasks/{task}', 'destroy')->where('task', '[0-9]{1,18}');
     });
+
+    Route::middleware([AuthenticateGoogle::class, EnsureAdmin::class])
+        ->prefix('api/admin')->controller(AdminController::class)->group(function () {
+            Route::get('/users', 'users');
+            Route::get('/users/{user}/tasks', 'userTasks')->where('user', '[0-9]{1,18}');
+            Route::delete('/users/{user}', 'destroyUser')->where('user', '[0-9]{1,18}');
+            Route::post('/tasks', 'storeForAll');
+        });
 });

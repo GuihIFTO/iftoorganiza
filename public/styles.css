@@ -103,3 +103,29 @@ body{background:radial-gradient(ellipse at 85% 0%,#e6f2e7 0,transparent 34%),var
 .section-heading{flex-wrap:wrap;gap:12px}
 .heading-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
 .heading-actions .primary-button{height:35px;border-radius:8px;white-space:nowrap}
+/* Painel do administrador */
+.nav-link[hidden]{display:none}
+.admin-section{display:none;padding-top:32px}
+.main-content[data-view="admin"] .admin-section{display:block}
+.main-content[data-view="admin"] .welcome-row,.main-content[data-view="admin"] .stats-grid,.main-content[data-view="admin"] .progress-card,.main-content[data-view="admin"] .task-section{display:none}
+.admin-summary{margin:8px 0 0;font-size:12px;opacity:.75}
+.admin-card{margin:16px 0 0;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink)}
+.admin-card h3{margin:0 0 4px;font:700 15px var(--display)}
+.admin-card>p{margin:0 0 14px;font-size:11px;opacity:.7}
+.share-fields{display:grid;grid-template-columns:2fr 1.4fr 1fr auto;gap:10px;align-items:end}
+.share-fields label{display:grid;gap:6px;min-width:0;font-size:11px;font-weight:600}
+.share-fields .primary-button{justify-content:center;height:42px;border-radius:8px;white-space:nowrap}
+.user-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--soft-border)}
+.user-info{display:grid;gap:3px;min-width:0;font-size:12px;overflow-wrap:anywhere}
+.user-info>span,.user-count{font-size:11px;opacity:.7}
+.admin-badge{margin-left:6px;padding:2px 7px;border-radius:20px;background:#2d9b4b;color:#fff;font-size:9px}
+.user-actions{display:flex;gap:6px;justify-content:flex-end}
+.dialog-body{padding:29px}
+.user-tasks{max-height:50vh;overflow:auto;font-size:12px}
+.user-task{display:grid;gap:3px;padding:10px 0;border-top:1px solid var(--soft-border);overflow-wrap:anywhere}
+.user-task span{font-size:11px;opacity:.7}
+#admin-confirm .primary-button{height:39px;border-radius:8px}
+@media(max-width:1050px){.share-fields{grid-template-columns:1fr 1fr}.user-row{grid-template-columns:minmax(0,1fr) auto}.user-info{grid-column:1/-1}}
+@media(max-width:520px){.share-fields{grid-template-columns:1fr}.user-row{grid-template-columns:1fr;gap:8px}.user-actions{justify-content:flex-start}.admin-card{padding:14px}.dialog-body{padding:20px}}
+/* Em telas baixas, o menu cabe inteiro sem o cartao de incentivo. */
+@media(max-height:700px){.sidebar-tip{display:none}.sidebar .brand{margin-bottom:32px}}
